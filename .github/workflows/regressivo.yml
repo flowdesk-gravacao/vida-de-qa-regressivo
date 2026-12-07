@@ -1,6 +1,8 @@
 name: Regressivo
+# EP32: o completo roda de madrugada. Cron em UTC: 9h UTC = 6h em Brasília
 on:
-  pull_request:
+  schedule:
+    - cron: '0 9 * * *'
   workflow_dispatch:
 jobs:
   cypress:
