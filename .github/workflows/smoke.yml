@@ -3,6 +3,9 @@ name: Smoke
 on:
   pull_request:
   workflow_dispatch:
+# EP34: o GitHub vive em UTC, o usuário vive em Brasília. Testa como ele vê
+env:
+  TZ: America/Sao_Paulo
 jobs:
   smoke:
     runs-on: ubuntu-latest
