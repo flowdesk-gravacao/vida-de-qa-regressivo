@@ -12,11 +12,15 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: cypress-io/github-action@v6
-      - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: relatorio
+          command: npx cypress run --expose regressao=duplicado
+      # EP33: só quando falha, com tudo que o time precisa pra entender sem perguntar
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: evidencia-regressivo
           path: |
             relatorio/
             cypress/screenshots/
+            cypress/videos/
           if-no-files-found: ignore
